@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #6921a8, #8b39d9);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    height: 90vh;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* Lado Esquerdo - Formulário */
+.left-side {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cadastro-box {
+    width: 100%;
+    max-width: 500px;
+}
+
+.cadastro-box h2 {
+    color: #6921a8;
+    font-size: 2.2em;
+    margin-bottom: 30px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s;
+    background: #f8f9fa;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #6921a8;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(105, 33, 168, 0.1);
+}
+
+/* CONTAINER DOS BOTÕES ALINHADOS */
+.buttons-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    flex: 1;
+    background: linear-gradient(135deg, #6921a8, #8b39d9);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(105, 33, 168, 0.3);
+}
+
+/* Botão secundário (Voltar) */
+.btn-secondary {
+    background: #f8f9fa;
+    color: #6921a8;
+    border: 2px solid #e0e0e0;
+}
+
+.btn-secondary:hover {
+    background: #e9ecef;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.register-text {
+    text-align: center;
+    color: #666;
+    margin-top: 20px;
+}
+
+.register-text a {
+    color: #6921a8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+/* Lado Direito - Logo */
+.right-side {
+    flex: 1;
+    background: linear-gradient(135deg, #8b39d9, #6921a8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    position: relative;
+}
+
+.logo h1 {
+    font-size: 4em;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Layout responsivo para formulário em grid */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-full {
+    grid-column: 1 / -1;
+}
+
+/* Para campos que devem ocupar linha inteira */
+.input-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Estilos para mensagens de erro */
+.error-message {
+    background: #fee;
+    color: #c33;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    text-align: center;
+    border: 1px solid #fcc;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+        margin: 20px;
+    }
+    
+    .left-side {
+        order: 2;
+        padding: 30px 20px;
+    }
+    
+    .right-side {
+        order: 1;
+        padding: 40px 20px;
+    }
+    
+    .logo h1 {
+        font-size: 2.5em;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Ajuste dos botões em mobile */
+    .buttons-container {
+        flex-direction: column;
+    }
+}
+
+/* Scroll personalizado */
+.left-side::-webkit-scrollbar {
+    width: 6px;
+}
+
+.left-side::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.left-side::-webkit-scrollbar-thumb {
+    background: #6921a8;
+    border-radius: 10px;
+}
+
+.left-side::-webkit-scrollbar-thumb:hover {
+    background: #8b39d9;
+}

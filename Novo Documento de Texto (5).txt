@@ -1,0 +1,93 @@
+   usuarios {
+        int id PK
+        varchar nome
+        varchar email
+        varchar senha
+        varchar cpf
+        date data_nascimento
+        varchar cep
+        varchar cidade
+        varchar estado
+        varchar genero
+        varchar telefone
+        varchar foto_perfil
+        enum tipo
+        tinyint ativo
+        tinyint verificado
+        datetime data_criacao
+        datetime ultimo_login
+        text bio
+    }
+
+    preferencias {
+        int id PK
+        int usuario_id FK
+        int idade_min
+        int idade_max
+        varchar genero_preferido
+        text interesses
+        text bio
+    }
+
+    fotos {
+        int id PK
+        int usuario_id FK
+        varchar caminho
+        datetime data_envio
+        int ordem
+    }
+
+    likes {
+        int id PK
+        int usuario_id FK
+        int liked_id FK
+        datetime data_like
+    }
+
+    dislikes {
+        int id PK
+        int usuario_id FK
+        int disliked_id FK
+        datetime data_dislike
+    }
+
+    matches {
+        int id PK
+        int usuario1_id FK
+        int usuario2_id FK
+        datetime data_match
+        tinyint ativo
+    }
+
+    conversas {
+        int id PK
+        int user1_id FK
+        int user2_id FK
+        datetime data_criacao
+        datetime ultima_mensagem
+    }
+
+    mensagens {
+        int id PK
+        int conversa_id FK
+        int remetente_id FK
+        text mensagem
+        datetime data_envio
+        tinyint lida
+    }
+
+    %% RELACIONAMENTOS
+
+    usuarios ||--|{ preferencias : "possui"
+    usuarios ||--|{ fotos : "envia"
+    usuarios ||--|{ likes : "dá like"
+    usuarios ||--|{ dislikes : "dá dislike"
+    usuarios ||--|{ mensagens : "envia"
+    usuarios ||--|{ conversas : "participa"
+    usuarios ||--|{ matches : "participa (usuario1)"
+    usuarios ||--|{ matches : "participa (usuario2)"
+
+    likes }|--|| usuarios : "liked_id"
+    dislikes }|--|| usuarios : "disliked_id"
+
+    conversas ||--|{ mensagens : "possui"

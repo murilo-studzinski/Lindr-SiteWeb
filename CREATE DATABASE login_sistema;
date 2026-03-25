@@ -1,0 +1,14 @@
+CREATE DATABASE login_sistema;
+USE login_sistema;
+
+CREATE TABLE usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100),
+  email VARCHAR(100) UNIQUE,
+  senha VARCHAR(255),
+  nivel ENUM('admin','usuario') DEFAULT 'usuario'
+);
+
+INSERT INTO usuarios (nome, email, senha, nivel) VALUES
+('Lucas', 'admin@site.com', MD5('1234'), 'admin'),
+('Maria', 'maria@site.com', MD5('1234'), 'usuario');
